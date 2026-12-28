@@ -88,11 +88,7 @@ export default function HistoryPage() {
 
       {entries.length === 0 ? (
         <div className="text-center py-20 text-muted">
-          <p className="text-lg mb-2">No history yet</p>
-          <p className="text-sm">
-            Actions will appear here as the AI agent processes resources,
-            generates articles, and translates content.
-          </p>
+          <p className="text-lg">No history yet</p>
         </div>
       ) : (
         <div className="space-y-2">

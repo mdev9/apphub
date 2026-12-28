@@ -31,16 +31,6 @@ export function parseMarkdown(raw: string): MarkdownPage {
   };
 }
 
-export function hashContent(content: string): string {
-  let hash = 0;
-  for (let i = 0; i < content.length; i++) {
-    const char = content.charCodeAt(i);
-    hash = (hash << 5) - hash + char;
-    hash |= 0;
-  }
-  return Math.abs(hash).toString(36);
-}
-
 export function addFrontmatter(
   content: string,
   data: Record<string, unknown>

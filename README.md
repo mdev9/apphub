@@ -61,7 +61,7 @@ GET /api/help                    # API overview + agent system prompt
 
 ## Read-only
 
-AppHub is read-only in production. The legacy submission / Q&A-generation endpoints (`/api/resources`, `/api/queue`, `/api/ask`, article creation) return **403** unless `ENABLE_WRITES=true`. Content is curated offline and deployed via the scripts below.
+AppHub is read-only: no API route adds or changes an entry. Content is curated offline and deployed via the scripts below. Any write route added later must start with `writesBlocked()` (`src/lib/writes.ts`), which returns **403** unless `ENABLE_WRITES=true`.
 
 ## Architecture
 
@@ -108,10 +108,10 @@ npx tsx scripts/ls-bucket.ts       # inspect what's in the bucket (--keys, or pa
 
 ```bash
 npm install
-R2_ENDPOINT= NEXT_PUBLIC_AI_ENABLED=false npm run dev   # uses local ./data, no R2/AI
+R2_ENDPOINT= npm run dev   # uses local ./data, no R2
 ```
 
-Set `R2_*` in `.env.local` to target the real bucket. The site is fully functional without AI — browse, search, and the API all work statically.
+Set `R2_*` in `.env.local` to target the real bucket.
 
 ## License
 

@@ -63,8 +63,7 @@ export function Sidebar() {
 
       {/* Navigation */}
       <nav className="flex-1 px-3 py-4 text-sm">
-        {/* Quick links. Ask + Articles are hidden for now (routes kept, to be
-            re-added once improved). */}
+        {/* Quick links. Articles are hidden for now (routes kept). */}
         <div className="mb-6">
           <NavLink href="/library" label="Knowledge Base" icon={ICON_KB} active={pathname === "/library"} />
           <NavLink href="/connect-your-ai-agent" label="AI Agents" icon={ICON_AGENT} active={pathname === "/connect-your-ai-agent"} />

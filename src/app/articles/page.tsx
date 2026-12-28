@@ -62,13 +62,7 @@ export default function ArticlesPage() {
         </div>
       ) : articles.length === 0 ? (
         <div className="text-center py-20 text-muted">
-          <p className="text-lg mb-2">No articles yet</p>
-          <p className="text-sm">
-            <Link href="/ask" className="text-accent hover:underline">
-              Ask a question
-            </Link>{" "}
-            to generate the first article.
-          </p>
+          <p className="text-lg">No articles yet</p>
         </div>
       ) : (
         <div className="space-y-3">
